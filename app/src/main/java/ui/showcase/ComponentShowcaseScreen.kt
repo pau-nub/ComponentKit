@@ -25,6 +25,7 @@ import com.example.componentkit.ui.components.KitCard
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
+import com.example.componentkit.ui.components.KitSearchBar
 
 @Composable
 fun ComponentShowcaseScreen(
@@ -36,6 +37,7 @@ fun ComponentShowcaseScreen(
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    var query by rememberSaveable { mutableStateOf("") }
 
     Scaffold(modifier = modifier) { padding ->
         Column(
@@ -79,6 +81,10 @@ fun ComponentShowcaseScreen(
             ) {
                 Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
             }
+            KitSearchBar(
+                value = query,
+                onValueChange = { query = it }
+            )
         }
     }
 }
